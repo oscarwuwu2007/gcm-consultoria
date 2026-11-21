@@ -146,14 +146,14 @@ html {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: introLeaf 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: introLeaf 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
   animation-delay: var(--d);
 }
 
 @keyframes introText {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -163,21 +163,7 @@ html {
 
 .intro-text {
   opacity: 0;
-  animation: introText 0.8s ease-out 0.9s forwards;
-}
-
-@keyframes introBar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.intro-bar {
-  transform-origin: left;
-  animation: introBar 1.5s cubic-bezier(0.6, 0, 0.2, 1) 0.2s both;
+  animation: introText 0.35s ease-out 0.25s forwards;
 }
 
 @keyframes curtain {
@@ -187,7 +173,7 @@ html {
 }
 
 .intro-curtain {
-  animation: curtain 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.8s forwards;
+  animation: curtain 0.55s cubic-bezier(0.76, 0, 0.24, 1) 0.7s forwards;
 }
 
 @property --a {
@@ -236,7 +222,6 @@ html {
   .rise,
   .intro-leaf,
   .intro-text,
-  .intro-bar,
   .credit-border,
   .credit-shine {
     animation: none;

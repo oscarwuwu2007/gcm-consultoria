@@ -13,5 +13,5 @@ function decide() {
 export const showIntro = decide()
 
 if (typeof document !== "undefined") {
-  document.documentElement.style.setProperty("--intro", showIntro ? "2.2s" : "0s")
+  document.documentElement.style.setProperty("--intro", showIntro ? "0.85s" : "0s")
 }

@@ -1,4 +1,4 @@
-import type { Service, ServicePageData } from "../content/servicios"
+import type { Service, ServiceItem, ServicePageData } from "../content/servicios"
 import { certLogo, serviceImage } from "../content/imagenes"
 import { Link } from "../router"
 import { Reveal } from "./Reveal"
@@ -11,8 +11,38 @@ import { BODY, LEAD, TONES } from "./ui/typography"
 
 const imageFor = serviceImage
 
-/** Ítems tipo "Y más…" no son un tema: se muestran como nota al final de la lista. */
-const isMore = (item: string) => /^y más/i.test(item.trim())
+/** Ítems tipo "Y más…" u "Otros" no son un tema: se muestran como nota al final de la lista. */
+const isMore = (item: ServiceItem) => typeof item === "string" && /^(y más|otros)\b/i.test(item.trim())
+const itemName = (item: ServiceItem) => (typeof item === "string" ? item : item.name)
+
+function ItemCard({ item, n }: { item: ServiceItem; n: number }) {
+  const rich = typeof item === "string" ? null : item
+  return (
+    <li className="group flex items-start gap-4 rounded-2xl border border-line bg-canvas px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-white hover:shadow-[0_10px_24px_rgba(47,76,18,0.08)]">
+      <span
+        aria-hidden="true"
+        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-extrabold tabular-nums text-brand-deep transition-colors group-hover:bg-brand group-hover:text-forest"
+      >
+        {String(n).padStart(2, "0")}
+      </span>
+      <span className="min-w-0">
+        <span className={`block text-[15px] font-semibold leading-snug sm:text-base ${TONES.light.lead}`}>
+          {itemName(item)}
+        </span>
+        {rich?.detail && <span className="mt-1 block text-sm leading-snug text-ink-soft">{rich.detail}</span>}
+        {rich?.tags && (
+          <span className="mt-3 flex flex-wrap gap-1.5">
+            {rich.tags.map((t) => (
+              <span key={t} className="rounded-full border border-brand/40 bg-white px-2.5 py-0.5 text-xs font-bold text-brand-deep">
+                {t}
+              </span>
+            ))}
+          </span>
+        )}
+      </span>
+    </li>
+  )
+}
 
 const countItems = (s: Service) => s.groups.reduce((n, g) => n + g.items.filter((i) => !isMore(i)).length, 0)
 
@@ -131,19 +161,23 @@ export function ServiceDetail({ data, id }: { data: ServicePageData; id: string 
               </ul>
             </Reveal>
           )}
-          {s.groups.map((g, gi) => (
+          {s.groups.map((g, gi) => {
+            const items = g.items.filter((item) => !isMore(item))
+            return (
             <Reveal key={gi}>
               <div>
-                {g.title && <h2 className={`mb-5 ${LEAD} text-brand-deep`}>{g.title}</h2>}
+                {g.title && (
+                  <div className="mb-5 flex items-center gap-4">
+                    <h2 className={`${LEAD} text-brand-deep`}>{g.title}</h2>
+                    <span className="h-px flex-1 bg-line" aria-hidden="true" />
+                    <span className="shrink-0 rounded-full bg-brand/15 px-3 py-1 text-xs font-bold text-brand-deep">
+                      {items.length} {items.length === 1 ? "tema" : "temas"}
+                    </span>
+                  </div>
+                )}
                 <ul className="grid gap-3 sm:grid-cols-2">
-                  {g.items.filter((item) => !isMore(item)).map((item) => (
-                    <li
-                      key={item}
-                      className={`flex items-start gap-3 rounded-2xl border border-line bg-canvas px-5 py-4 text-[15px] font-semibold leading-snug transition-colors hover:border-brand hover:bg-white sm:text-base ${TONES.light.lead}`}
-                    >
-                      <LeafFragment className="mt-[0.2em] h-5 w-auto shrink-0" color="#4E7D1E" />
-                      {item}
-                    </li>
+                  {items.map((item, ii) => (
+                    <ItemCard key={itemName(item)} item={item} n={ii + 1} />
                   ))}
                 </ul>
                 {g.items.some(isMore) && (
@@ -160,7 +194,8 @@ export function ServiceDetail({ data, id }: { data: ServicePageData; id: string 
                 )}
               </div>
             </Reveal>
-          ))}
+            )
+          })}
         </div>
       </section>
 

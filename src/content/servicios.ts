@@ -2,7 +2,9 @@
  * Contenido de las páginas de servicios. Para agregar un servicio o un ítem,
  * edite este archivo: las páginas y el menú se arman solos.
  */
-export type ServiceGroup = { title?: string; items: string[] }
+/** Un ítem es un texto, o un objeto con detalle y etiquetas (duración, modalidad…). */
+export type ServiceItem = string | { name: string; detail?: string; tags?: string[] }
+export type ServiceGroup = { title?: string; items: ServiceItem[] }
 /** logos: ids de src/assets/certificaciones/<id>.png que se muestran en la página del servicio. */
 /** short: una línea para el menú (qué incluye). */
 export type Service = { id: string; title: string; short?: string; intro?: string; logos?: { id: string; name: string }[]; groups: ServiceGroup[] }
@@ -143,29 +145,42 @@ export const CAPACITACION: ServicePageData = {
       title: "Mejores prácticas",
       groups: [
         {
+          title: "Servicios y gobierno de TI",
           items: [
             "ITIL 4 Foundation",
             "ITIL 4 DPI (Dirección, planificación y mejora)",
             "Cobit 2019 Fundamentos",
+            "ISO/IEC 20000 Gestión de Servicios de TI",
+            "ISO/IEC 38500 Gobierno de TI",
+            "DevOps",
+          ],
+        },
+        {
+          title: "Proyectos y metodologías ágiles",
+          items: [
             "PMI: PMP, CAPM, 17 competencias del PMBOK",
             "SCRUM (Developer, Product Owner, Master, User Stories Foundation)",
-            "Six Sigma (yellow, green y black)",
             "Agile Coach",
             "Kanban",
+            "Six Sigma (yellow, green y black)",
             "Modelo Canvas",
-            "DevOps",
-            "ISO/IEC 20000 Gestión de Servicios de TI",
             "ISO/IEC 21500 Gestión de las Organizaciones",
-            "ISO/IEC 22301 Gestión de Continuidad del Negocio",
+          ],
+        },
+        {
+          title: "Riesgo, seguridad y continuidad",
+          items: [
             "ISO/IEC 27001 Seguridad de la Información",
             "ISO/IEC 27005 Administración del Riesgo de la Seguridad de la Información",
             "ISO/IEC 27032 Ciberseguridad",
-            "ISO/IEC 31000 Gestión de Riesgo",
-            "ISO/IEC 38500 Gobierno de TI",
             "Lead Cybersecurity Professional Certificate (LCSPC)",
-            "MS Office 365",
-            "MS Project",
+            "ISO/IEC 22301 Gestión de Continuidad del Negocio",
+            "ISO/IEC 31000 Gestión de Riesgo",
           ],
+        },
+        {
+          title: "Herramientas",
+          items: ["MS Office 365", "MS Project"],
         },
       ],
     },
@@ -246,8 +261,16 @@ export const CAPACITACION: ServicePageData = {
       groups: [
         {
           items: [
-            "Desarrollo de videojuegos. 30 horas, modalidad virtual. Posibilidad de doble titulación (GCM + Unity)",
-            "Agentes de IA y automatización inteligente: Agentic AI con n8n, CrewAI y LangGraph. 25 horas, modalidad virtual",
+            {
+              name: "Desarrollo de videojuegos",
+              detail: "Posibilidad de doble titulación (GCM + Unity)",
+              tags: ["30 horas", "Virtual"],
+            },
+            {
+              name: "Agentes de IA y automatización inteligente",
+              detail: "Agentic AI con n8n, CrewAI y LangGraph",
+              tags: ["25 horas", "Virtual"],
+            },
           ],
         },
       ],

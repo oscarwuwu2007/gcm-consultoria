@@ -11,6 +11,7 @@ import { SERVICE_PAGES, findServiceDetail } from "./content/servicios"
 import { Mission } from "./components/Mission"
 import { Vision } from "./components/Vision"
 import { Years } from "./components/Years"
+import { WhatsAppButton } from "./components/WhatsAppButton"
 import { useAnchorScroll, usePath } from "./router"
 
 // Las páginas internas se descargan solo cuando alguien entra a ellas: el inicio carga menos código.
@@ -20,6 +21,15 @@ const ServicePage = lazy(() => import("./components/ServicePage").then((m) => ({
 const ServiceDetail = lazy(() => import("./components/ServicePage").then((m) => ({ default: m.ServiceDetail })))
 
 function App() {
+  return (
+    <>
+      <Routes />
+      <WhatsAppButton />
+    </>
+  )
+}
+
+function Routes() {
   const path = usePath()
   useAnchorScroll()
 

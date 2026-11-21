@@ -25,9 +25,9 @@ export function Years() {
         className="deco-float pointer-events-none absolute bottom-5 right-4 z-20 h-14 w-auto [animation-delay:-1s] sm:bottom-10 sm:right-10 sm:h-20"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pt-12 sm:px-6 sm:pt-20 lg:min-h-screen lg:py-20">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-20 lg:min-h-screen lg:py-20">
         <Reveal>
-        <p className="select-none text-[24vw] font-extrabold uppercase leading-[0.85] tracking-tighter text-white sm:text-[18vw] lg:text-[9.5rem]">
+        <p className="select-none text-[24vw] font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-[18vw] sm:leading-[0.85] sm:tracking-tighter lg:text-[9.5rem]">
           +17 años
         </p>
         </Reveal>
@@ -41,7 +41,7 @@ export function Years() {
 
       <Reveal
         variant="fade"
-        className="relative -mt-6 h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[64%]"
+        className="relative mt-0 h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[64%]"
       >
         <img
           src={yearsImg}
