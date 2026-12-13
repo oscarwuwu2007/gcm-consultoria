@@ -11,10 +11,15 @@ const NAV = [
   { label: "Nuestra historia", to: "/historia" },
   { label: "Consultoría", to: "/consultoria" },
   { label: "Capacitación", to: "/capacitacion" },
+  { label: "Eventos corporativos", to: "/eventos-corporativos" },
   { label: "Bolsa de empleo", to: "/bolsa-empleo" },
 ]
 
 const SOCIAL = Object.keys(SOCIAL_ICONS) as (keyof typeof SOCIAL_ICONS)[]
+
+const SOCIAL_LINKS: Partial<Record<keyof typeof SOCIAL_ICONS, string>> = {
+  Facebook: "https://www.facebook.com/profile.php?id=100063595297230",
+}
 
 const linkClass = "text-base font-medium text-white/70 transition-colors hover:text-brand"
 const headingClass = "mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-brand"
@@ -66,7 +71,8 @@ export function Footer() {
               {SOCIAL.map((name) => (
                 <li key={name}>
                   <a
-                    href="#"
+                    href={SOCIAL_LINKS[name] ?? "#"}
+                    {...(SOCIAL_LINKS[name] ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     aria-label={name}
                     title={name}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-brand hover:bg-brand hover:text-forest"
@@ -122,12 +128,10 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-sm font-medium text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <RecallyahCredit />
           <p>
             © {new Date().getFullYear()} GCM Consultoría Organizacional S.A. Todos los derechos reservados.
           </p>
-          <div className="flex flex-col gap-3 sm:items-end">
-          <RecallyahCredit />
-          </div>
         </div>
       </div>
       </div>

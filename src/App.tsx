@@ -17,6 +17,7 @@ import { useAnchorScroll, usePath } from "./router"
 // Las páginas internas se descargan solo cuando alguien entra a ellas: el inicio carga menos código.
 const History = lazy(() => import("./components/History").then((m) => ({ default: m.History })))
 const ContactPage = lazy(() => import("./components/ContactPage").then((m) => ({ default: m.ContactPage })))
+const EventsPage = lazy(() => import("./components/EventsPage").then((m) => ({ default: m.EventsPage })))
 const ServicePage = lazy(() => import("./components/ServicePage").then((m) => ({ default: m.ServicePage })))
 const ServiceDetail = lazy(() => import("./components/ServicePage").then((m) => ({ default: m.ServiceDetail })))
 
@@ -47,15 +48,29 @@ function Routes() {
     )
   }
 
-  if (path === "/contacto") {
+  if (path === "/contacto" || path === "/bolsa-empleo") {
     return (
       <>
         <Intro />
         <ScrollProgress />
         <Header path={path} />
         <main key={path} className="page-enter">
-          <Suspense fallback={null}><ContactPage /></Suspense>
+          <Suspense fallback={null}><ContactPage variant={path === "/bolsa-empleo" ? "bolsa" : "contacto"} /></Suspense>
         </main>
+      </>
+    )
+  }
+
+  if (path === "/eventos-corporativos") {
+    return (
+      <>
+        <Intro />
+        <ScrollProgress />
+        <Header path={path} />
+        <main key={path} className="page-enter">
+          <Suspense fallback={null}><EventsPage /></Suspense>
+        </main>
+        <Footer />
       </>
     )
   }

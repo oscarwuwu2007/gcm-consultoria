@@ -6,7 +6,7 @@ import { Logo } from "./Logo"
 import { MobileMenu } from "./MobileMenu"
 
 // En esta página la mitad derecha es blanca: el menú se muestra siempre como barra blanca.
-const SOLID_PATH = "/contacto"
+const SOLID_PATHS = ["/contacto", "/bolsa-empleo"]
 
 // Vive fuera del componente: al navegar, la página se vuelve a armar y el Header se recrea,
 // pero el mouse sigue encima del menú; así el submenú no reaparece hasta que el mouse salga.
@@ -25,7 +25,7 @@ export function Header({ path = "/" }: { path?: string }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24 || path === SOLID_PATH)
+      setScrolled(window.scrollY > 24 || SOLID_PATHS.includes(path))
       if (path !== "/") {
         setSection(null)
         return
@@ -89,11 +89,11 @@ export function Header({ path = "/" }: { path?: string }) {
                   className={
                     scrolled
                       ? isActive(item.href)
-                        ? "inline-flex h-11 items-center rounded-full bg-brand-pale px-5 font-semibold text-brand-ink"
-                        : "inline-flex h-11 items-center rounded-full px-5 font-medium text-ink hover:text-brand-deep"
+                        ? "inline-flex h-11 items-center rounded-full bg-brand-pale whitespace-nowrap px-4 font-semibold text-brand-ink"
+                        : "inline-flex h-11 items-center rounded-full whitespace-nowrap px-4 font-medium text-ink hover:text-brand-deep"
                       : isActive(item.href)
-                        ? "inline-flex h-11 items-center rounded-full bg-white/15 px-5 font-semibold text-white"
-                        : "inline-flex h-11 items-center rounded-full px-5 font-medium text-white/80 hover:text-white"
+                        ? "inline-flex h-11 items-center rounded-full bg-white/15 whitespace-nowrap px-4 font-semibold text-white"
+                        : "inline-flex h-11 items-center rounded-full whitespace-nowrap px-4 font-medium text-white/80 hover:text-white"
                   }
                 >
                   {item.label}

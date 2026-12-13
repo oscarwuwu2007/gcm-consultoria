@@ -1,5 +1,4 @@
 import { Reveal } from "./Reveal"
-import { CAPACITACION, CONSULTORIA } from "../content/servicios"
 import { SectionTitle } from "./ui/SectionTitle"
 import { Stats } from "./ui/Stats"
 
@@ -30,8 +29,8 @@ export function Clients() {
           <Stats
             items={[
               { value: 17, prefix: "+", label: "años de trayectoria" },
-              { value: LOGOS.length, label: "clientes" },
-              { value: CONSULTORIA.services.length + CAPACITACION.services.length, label: "áreas de servicio" },
+              { value: 40, prefix: "+", label: "clientes" },
+              { value: 10, prefix: "+", label: "áreas de servicio" },
             ]}
           />
         </div>

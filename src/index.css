@@ -441,3 +441,52 @@ html {
     transform: scale(1.06);
   }
 }
+
+/* Crédito "Hecho por oscarteam": borde de luz que gira y destello al pasar el mouse. */
+@property --credit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes credit-spin {
+  to { --credit-angle: 360deg; }
+}
+@keyframes credit-sheen {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+.credit-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(from var(--credit-angle), transparent 0 55%, var(--color-brand) 80%, #fff 90%, transparent 100%);
+  animation: credit-spin 3.5s linear infinite;
+}
+.credit-pill__inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-forest);
+  padding: 0.4rem 1rem;
+  color: rgb(255 255 255 / 0.75);
+  transition: color 0.3s, background 0.3s;
+}
+.credit-pill:hover .credit-pill__inner { background: var(--color-forest-soft); color: #fff; }
+.credit-pill__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+.credit-pill:hover .credit-pill__inner::after { animation: credit-sheen 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .credit-pill { animation: none; }
+  .credit-pill:hover .credit-pill__inner::after { animation: none; }
+}

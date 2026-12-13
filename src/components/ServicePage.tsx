@@ -44,8 +44,6 @@ function ItemCard({ item, n }: { item: ServiceItem; n: number }) {
   )
 }
 
-const countItems = (s: Service) => s.groups.reduce((n, g) => n + g.items.filter((i) => !isMore(i)).length, 0)
-
 function CategoryCard({ page, service }: { page: ServicePageData; service: Service }) {
   const img = imageFor(service.id)
   return (
@@ -72,9 +70,6 @@ function CategoryCard({ page, service }: { page: ServicePageData; service: Servi
       />
       <span className="relative flex items-end justify-between gap-4 p-5 sm:p-7">
         <span>
-          <span className="mb-2 inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold text-forest">
-            {countItems(service)} temas
-          </span>
           <span className="block text-2xl font-extrabold leading-tight tracking-tight sm:text-[1.8rem]">
             {service.title}
           </span>
